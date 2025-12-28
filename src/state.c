@@ -1904,6 +1904,7 @@ static void request_status_string(VTermState *state, VTermStringFragment frag)
         case VTERM_PROP_CURSORSHAPE_BLOCK:     reply = 2; break;
         case VTERM_PROP_CURSORSHAPE_UNDERLINE: reply = 4; break;
         case VTERM_PROP_CURSORSHAPE_BAR_LEFT:  reply = 6; break;
+        default: return;
       }
       if(state->mode.cursor_blink)
         reply--;

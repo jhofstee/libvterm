@@ -129,6 +129,9 @@ size_t vterm_input_write(VTerm *vt, const char *bytes, size_t len)
   case SOS:
     string_start = bytes;
     break;
+  default:
+    string_start = NULL;
+    break;
   }
 
 #define ENTER_STATE(st)        do { vt->parser.state = st; string_start = NULL; } while(0)
